@@ -23,14 +23,14 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     repondre(405, "Méthode non autorisée");
 }
 
-// Réponse silencieuse au champ piège pour ne pas révéler la détection aux robots.
-if (!empty($_POST["website"])) {
-    repondreSucces();
-}
-
 // Limite la taille totale avant tout traitement coûteux.
 if (isset($_SERVER["CONTENT_LENGTH"]) && (int) $_SERVER["CONTENT_LENGTH"] > 16384) {
     repondre(413, "Message trop volumineux");
+}
+
+// Réponse silencieuse au champ piège pour ne pas révéler la détection aux robots.
+if (!empty($_POST["website"])) {
+    repondreSucces();
 }
 
 // Récupération et nettoyage des champs
