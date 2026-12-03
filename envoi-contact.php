@@ -12,6 +12,11 @@ function repondreSucces() {
     exit;
 }
 
+function compterCaracteres($texte) {
+    $nombre = preg_match_all('/./us', $texte);
+    return $nombre === false ? -1 : $nombre;
+}
+
 // On accepte uniquement les requêtes POST
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header('Allow: POST');
@@ -42,15 +47,19 @@ $nom      = trim(strip_tags($nomInput));
 $courriel = trim($courrielInput);
 $sujet    = trim(strip_tags($sujetInput));
 $message  = trim($messageInput);
+$longueurNom = compterCaracteres($nom);
+$longueurMessage = compterCaracteres($message);
 
-// Validation et limites exprimées en octets UTF-8.
+// Limites de caractères pour les champs texte; limite de courriel exprimée en octets.
 if (
     $nom === "" ||
-    strlen($nom) > 100 ||
+    $longueurNom < 0 ||
+    $longueurNom > 100 ||
     strlen($courriel) > 254 ||
     strlen($sujet) > 40 ||
     $message === "" ||
-    strlen($message) > 5000 ||
+    $longueurMessage < 0 ||
+    $longueurMessage > 5000 ||
     preg_match('/[\r\n]/', $sujet) ||
     !filter_var($courriel, FILTER_VALIDATE_EMAIL)
 ) {
