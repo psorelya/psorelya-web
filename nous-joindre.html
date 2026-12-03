@@ -70,13 +70,16 @@
         </div>
 
         <form class="contact-form" id="contact-form" onsubmit="envoyerMessage(event)">
+            <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+                <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
             <div>
                 <label>Votre nom</label>
-                <input type="text" name="nom" required placeholder="Prénom et nom">
+                <input type="text" name="nom" maxlength="100" required placeholder="Prénom et nom">
             </div>
             <div>
                 <label>Votre courriel</label>
-                <input type="email" name="courriel" required placeholder="votre@email.com">
+                <input type="email" name="courriel" maxlength="254" required placeholder="votre@email.com">
             </div>
             <div>
                 <label>Sujet</label>
@@ -91,7 +94,7 @@
             </div>
             <div>
                 <label>Votre message</label>
-                <textarea name="message" required placeholder="Décrivez votre demande..."></textarea>
+                <textarea name="message" maxlength="5000" required placeholder="Décrivez votre demande..."></textarea>
             </div>
             <button type="submit" class="btn-luxe">Envoyer</button>
         </form>
